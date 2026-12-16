@@ -59,7 +59,7 @@ th{background:var(--side)}
 <li><strong>Konvertu la signojn</strong>: cx, gx… al ĉ, ĝ… per la konvertilo «cx → ĉ», kaj HTML-kodojn (<code>&amp;Uuml;</code>…) per «HTML-kodoj → UTF8».</li>
 <li><strong>Kreu la skeleton</strong> per «Teksto → XML-dokumento» (artikolo) aŭ «Teksto → intervjuo»; poste plenigu <code>&lt;tt&gt;</code>, <code>&lt;t&gt;</code>, la rubrikon kaj la aliajn kampojn.</li>
 <li><strong>Redaktu</strong>, uzante la menuon Etikedoj kaj la klavkomandojn por dika, kursiva, citiloj ktp.</li>
-<li><strong>Kontrolu</strong>: literumilo (F7), mankantaj komoj, misdividoj, kaj «Etikedoj kaj komentoj».</li>
+<li><strong>Kontrolu</strong>: literumilo (F7), mankantaj komoj kaj «Etikedoj kaj komentoj».</li>
 <li><strong>Rigardu la antaŭrigardon</strong> en la retumilo kaj kalkulu la longon per «Kvanto de tajperoj».</li>
 <li><strong>Konservu</strong> per Ctrl+S; la dosiero estas ĉiam UTF-8 sen BOM.</li>
 </ol>
@@ -67,7 +67,7 @@ th{background:var(--side)}
 <h1 id="unua-parto-la-programo">Unua parto: la programo</h1>
 <h2 id="lanco">Lanĉo</h2>
 <p>La distribuita versio de Redaktilo estas memstara: oni ne bezonas instali Python, tkinter nek aliajn pakaĵojn, ĉar ĉio necesa troviĝas en la dosierujo <code>_internal</code> apud <code>Redaktilo.exe</code>. Sufiĉas konservi la tutan dosierujon Redaktilo kune (kun <code>Redaktilo.exe</code>, <code>_internal</code>, <code>kromprogramoj</code>, <code>lingvoj</code> kaj <code>vortaroj</code>) kaj duoble alklaki <code>Redaktilo.exe</code>.</p>
-<p>Programistoj povas lanĉi la programon ankaŭ el la fontkodo per <code>python3 editor.py [dosiero]</code>. Tiam necesas Python 3 kun tkinter kaj la pakaĵoj spylls (literumilo kaj kontrolo de vortdividoj) kaj defusedxml (sekura XML-legado), instaleblaj per <code>python -m pip install -r requirements.txt</code>. La memstaran version oni konstruas per <code>konstrui_exe.bat</code> (Windows) aŭ <code>sh konstrui_exe.sh</code> (Linux kaj macOS).</p>
+<p>Programistoj povas lanĉi la programon ankaŭ el la fontkodo per <code>python3 editor.py [dosiero]</code>. Tiam necesas Python 3 kun tkinter kaj la pakaĵoj spylls (literumilo) kaj defusedxml (sekura XML-legado), instaleblaj per <code>python -m pip install -r requirements.txt</code>. La memstaran version oni konstruas per <code>konstrui_exe.bat</code> (Windows) aŭ <code>sh konstrui_exe.sh</code> (Linux kaj macOS).</p>
 <p>Post la nomo de la programo oni povas doni unu aŭ plurajn dosierojn; ĉiu malfermiĝas en propra langeto. La opcio <code>--proba</code> ŝargas la kromprogramojn, presas la liston de iliaj funkcioj kaj tuj fermas la programon; ĝi utilas por provi, ĉu la kromprogramoj ŝargiĝas senerare.</p>
 <p>Apud la programo troviĝas tri dosierujoj: <code>kromprogramoj</code> (la kromprogramoj), <code>lingvoj</code> (la lingvaj pakaĵoj) kaj <code>vortaroj</code> (la vortaroj de la literumilo kaj de la kontroliloj). La personaj agordoj de la uzanto, <code>settings.json</code> kaj <code>klavkombinoj.json</code>, estas konservataj aparte, en la dosierujo Redaktilo de la agorda loko de la sistemo: <code>%APPDATA%</code> en Windows, <code>~/Library/Application Support</code> en macOS kaj <code>~/.config</code> (aŭ <code>$XDG_CONFIG_HOME</code>) en Linux. Tiel la agordoj funkcias, eĉ se la programo troviĝas en dosierujo, kie oni ne rajtas skribi.</p>
 <h2 id="la-cefa-fenestro">La ĉefa fenestro</h2>
@@ -146,7 +146,7 @@ th{background:var(--side)}
 <p>Kiam la serĉo atingas la finon (aŭ la komencon), ĝi daŭrigas de la alia flanko kaj la statobreto raportas tion. Se nenio estas trovita, aperas «Ne trovita». En la anstataŭa kampo oni povas uzi \1, \2 aŭ \g\<nomo> por grupoj de regula esprimo; nevalida esprimo aŭ nevalida anstataŭo montras erarmesaĝon.</p>
 <p>Tri ekzemploj el la Helpo de la dialogo: por forigi finajn spacojn, serĉu <code>[ \t]+$</code> kaj anstataŭigu per nenio; por ŝanĝi ĉiun alineon en unu linion, serĉu <code>\n\n</code> kaj anstataŭigu per <code>\n</code>; por meti <code>&lt;p&gt;</code> ĉirkaŭ ĉiu linio, serĉu <code>^(.+)$</code> kaj anstataŭigu per <code>&lt;p&gt;\1&lt;/p&gt;</code>.</p>
 <h2 id="etikedoj-kaj-komentoj">Etikedoj kaj komentoj</h2>
-<p>La menuo Etikedoj ĉirkaŭmetas la elektitan tekston per etikedo de Monato; sen elekto ĝi enmetas malplenan paron kaj metas la kursoron inter la du etikedoj.</p>
+<p>La menuo Etikedoj ĉirkaŭmetas la elektitan tekston per etikedo de Monato; sen elekto ĝi enmetas malplenan paron kaj metas la kursoron inter la du etikedoj. La submenuo «Mem-fermantaj» enmetas <code>&lt;hs/&gt;</code>, <code>&lt;nl/&gt;</code> aŭ <code>&lt;ss/&gt;</code> ĉe la kursoro. La submenuo «Ŝablonoj» enmetas tabelan skeletonon, intervjuan strukturon aŭ ekzemplan referencon al jam aperinta artikolo.</p>
 <table>
 <thead>
 <tr>
@@ -192,11 +192,6 @@ th{background:var(--side)}
 <td>—</td>
 </tr>
 <tr>
-<td>Haltostreko</td>
-<td><code>&lt;hs/&gt;</code> (vidu la noton)</td>
-<td>—</td>
-</tr>
-<tr>
 <td>Ruĝa</td>
 <td><code>&lt;r&gt;</code></td>
 <td>—</td>
@@ -228,7 +223,6 @@ th{background:var(--side)}
 </tr>
 </tbody>
 </table>
-<p>Noto: la menuero «Haltostreko» portas la nomon <code>&lt;hs/&gt;</code>, sed la programo fakte enmetas paron <code>&lt;hs&gt;&lt;/hs&gt;</code>. La kontrolilo «Etikedoj kaj komentoj» raportas tion kiel eraron; oni korektu mane al <code>&lt;hs/&gt;</code>.</p>
 <p>La redaktilo koloras la etikedojn dum oni skribas. Etikedoj estas bluaj; etikedo, kiu ne troviĝas en la listo de konataj etikedoj de Monato, estas ruĝa kaj substrekita; komento <code>&lt;!-- ... --&gt;</code> estas verda kaj kursiva. La konataj etikedoj estas: art, aut, bib, bibaut, bibt, c, cit, d, foto, hs, inf, it, k, kod, land, lig, lin, loko, mend, mm, n-ro, nl, noto, p, prez, r, ret, retfoto, rub, sinp, ss, sub, sup, sv, t, tab, td, tt. Se la kolorigo estas malŝaltita (vidu la sekcion pri agordoj), ĉiuj koloroj malaperas.</p>
 <h2 id="agordoj">Agordoj</h2>
 <h3 id="opcioj">Opcioj</h3>
@@ -348,12 +342,6 @@ th{background:var(--side)}
 </tr>
 <tr>
 <td>Kontroliloj</td>
-<td>Misdividoj</td>
-<td><code>esperanto_hyphenation.py</code></td>
-<td>Ne</td>
-</tr>
-<tr>
-<td>Kontroliloj</td>
 <td>Antaŭrigardo en la retumilo</td>
 <td><code>previews.py</code></td>
 <td>Ne</td>
@@ -384,7 +372,7 @@ th{background:var(--side)}
 </tr>
 </tbody>
 </table>
-<p>La ordo de uzo ne estas deviga, sed la iloj rilatas unu al la alia. Konvena laborordo estas jena: unue rekonstrui la alineojn de rompita teksto, poste konverti cx kaj HTML-kodojn, tiam krei la artikolan skeleton, kaj fine kontroli (literumilo, komoj, misdividoj, etikedoj), rigardi la antaŭrigardon kaj kalkuli la longon. Ĉiu ŝanĝo farita de kromprogramo estas malfarebla per unu Ctrl+Z.</p>
+<p>La ordo de uzo ne estas deviga, sed la iloj rilatas unu al la alia. Konvena laborordo estas jena: unue rekonstrui la alineojn de rompita teksto, poste konverti cx kaj HTML-kodojn, tiam krei la artikolan skeleton, kaj fine kontroli (literumilo, komoj kaj etikedoj), rigardi la antaŭrigardon kaj kalkuli la longon. Ĉiu ŝanĝo farita de kromprogramo estas malfarebla per unu Ctrl+Z.</p>
 <h2 id="konvertiloj">Konvertiloj</h2>
 <p>La kategorio Konvertiloj ŝanĝas la tekston. En la menuo la eroj sekvas la ordon: Teksto → XML-dokumento, Teksto → intervjuo, cx → ĉ, ĉ → cx, HTML-kodoj → UTF8, Teksto → Ŝlosilvortoj. Ĉiu el ili estas malfarebla per Ctrl+Z, kaj neniu havas klavkomandon komence (atribueblas per Vido → Klavkombinoj…).</p>
 <h3 id="teksto-xml-dokumento-conv-art-py">Teksto → XML-dokumento (conv_art.py)</h3>
@@ -450,16 +438,12 @@ th{background:var(--side)}
 <p>Se la teksto jam enhavas <code>&lt;sv&gt;...&lt;/sv&gt;</code> (ekster komentoj), aperas la demando «Trovitaj N vortoj. Ĉu anstataŭigi la enhavon de <code>&lt;sv&gt;</code>?»; responde Jes, la enhavo de la unua <code>&lt;sv&gt;</code> estas anstataŭigita per la nova listo (malfarebla per Ctrl+Z). Se <code>&lt;sv&gt;</code> ne ekzistas, la demando estas «Ĉu enmeti <code>&lt;sv&gt;</code> ĉe la kursoro?»; responde Jes, la programo enmetas <code>&lt;sv&gt;Vorto1, Vorto2, ...&lt;/sv&gt;</code> ĉe la kursoro, do metu la kursoron en la dezirata loko antaŭe. La listo estas farata same kiel en la artikola konvertilo: la jam ekzistanta ŝlosilvortlisto ne influas la novan, la duoblaj eroj estas forigitaj, la ordo estas tiu de la komputila signaro (A–Z, poste literoj kiel Ĉ aŭ Ŝ, ne la Esperanta alfabeta ordo) kaj la eroj estas apartigitaj per komo kaj spaco.</p>
 <p>Atentu: la listo estas nur propono, ĉar ĝi enhavas ankaŭ vortojn majuskle skribitajn nur ĉe la komenco de frazo kaj ne trovas vortojn komencitajn per Ĉ, Ĝ, Ĥ, Ĵ, Ŝ aŭ Ŭ; purigu ĝin mane. Se estas pluraj <code>&lt;sv&gt;</code>, nur la unua estas ĝisdatigata.</p>
 <h2 id="kontroliloj">Kontroliloj</h2>
-<p>La kategorio Kontroliloj serĉas problemojn en la teksto kaj raportas ilin en la panelo de rezultoj, sen ŝanĝi la tekston. Ĉiuj kontrolas la tutan dokumenton (la elekto ne gravas) kaj ne havas klavkomandon komence. En la menuo ili sekvas la ordon: Mankantaj komoj, Misdividoj, Antaŭrigardo en la retumilo, Etikedoj kaj komentoj.</p>
+<p>La kategorio Kontroliloj serĉas problemojn en la teksto kaj raportas ilin en la panelo de rezultoj, sen ŝanĝi la tekston. Ĉiuj kontrolas la tutan dokumenton (la elekto ne gravas) kaj ne havas klavkomandon komence. En la menuo ili sekvas la ordon: Mankantaj komoj, Antaŭrigardo en la retumilo, Etikedoj kaj komentoj.</p>
 <h3 id="mankantaj-komoj-comma-checker-py">Mankantaj komoj (comma_checker.py)</h3>
 <p>Tiu kontrolilo trovas lokojn, kie verŝajne mankas komo antaŭ «ke», ki-vortoj kaj similaj esprimoj, kaj proponas la korekton; ĝi neniam ŝanĝas la tekston. Ĝi uzas la vortaron <code>vortaroj/vortaro_komoj.txt</code>. Ĉe ĉiu uzo la rezulto aperas en panelo kun la titolo «Vortaraj esprimoj trovitaj: N», unu linio por ero, ekzemple «linio 12: «diris ke» → «diris, ke»» (la propono montras nur la vorton tuj antaŭ la esprimo). Duobla alklako (aŭ Enter) saltas al la linio; poste oni korektas la tekston mem, kaj la panelo restas ĝis oni fermas ĝin per ✕. Se nenio estas trovita, aperas «Neniu vortara esprimo trovita.»</p>
 <p>La kontrolilo legas la vortaron kaj serĉas ĉiun esprimon kiel tutan vorton (aŭ vortgrupon), sen distingo inter majuskloj kaj minuskloj; la vortoj de grupo povas esti disigitaj per spacoj, sed la grupo ne trapasas linifinon. Komentoj kaj etikedoj estas ignoritaj, kaj ilia enhavo ne kalkuliĝas. Se unu esprimo enhavas pli mallongan (ekzemple «de kiu» enhavas «kiu»), nur la plej longa estas raportata. Ero estas raportata nur se antaŭ la esprimo, en la sama linio, staras vorto sen komo: neniu raporto aperas, se tuj antaŭe jam estas komo, se la esprimo komenciĝas la linion, se la antaŭa signo ne estas litero aŭ cifero (punkto, dupunkto, citilo, krampo ktp.), nek se la antaŭa vorto estas «kaj» aŭ «aŭ», ĉar tie komo ne necesas.</p>
 <p>La vortaro estas dosiero kun unu esprimo po linio; linioj komencitaj per # estas komentoj. Ĝi enhavas simplajn vortojn (ke, kiu, kiun, kiuj, kiam, kial, kie, kies, kio, kion, kia, kiom ktp.), prepoziciojn kun kiu/kiuj/kio/kies (al kiu, de kies, per kio, sen kiuj…), tempajn kaj lokajn kombinojn (de kiam, post kiam, ekde kiam, ĝis kie, tra kie…) kaj konjunkciojn kaj frazojn (tiel ke, tial ke, tial ĉar, por ke, la fakto ke, kun la kondiĉo ke, pro tio ke…). Por aldoni esprimon oni skribas ĝin en novan linion de <code>vortaro_komoj.txt</code> kaj lanĉas la kontrolilon denove; la dosiero estas relegata ĉe ĉiu lanĉo. Se ĝi mankas, aperas eraro kun ĝia vojo; se ĝi estas malplena: «La vortaro estas malplena.»</p>
 <p>La kontrolilo konas nur la vortaron, ne la sintakson, do kelkaj trovoj povas esti falsaj (ekzemple demandoj, kie komo ne necesas), kaj esprimo ĉe la komenco de linio ne estas raportata, eĉ se la antaŭa linio finas sen komo. Ĉiu proponita korekto estu kontrolita de homo.</p>
-<h3 id="misdividoj-esperanto-hyphenation-py">Misdividoj (esperanto_hyphenation.py)</h3>
-<p>Tiu kontrolilo trovas vortojn, kiuj estas dividitaj per streketo ĉe la fino de linio, sed en loko, kiu estas nek morfologia nek silaba limo en Esperanto. Ĝi bezonas la Esperanto-vortaron de LibreOffice (<code>vortaroj/eo/eo.aff</code> kaj <code>eo.dic</code>) kaj la pakaĵon spylls; se unu mankas, aperas averto kun la kialo. La rezulto aperas en panelo kun la titolo «Esperantaj vortdividoj: N suspektinda(j)», kie duobla alklako saltas al la unua linio de la divido; se nenio estas trovita, aperas «Neniu suspektinda Esperanto-vortdivido trovita.»</p>
-<p>La ilo serĉas vortojn, kiuj finas linion per streketo kaj daŭras en la sekva linio, ekzemple «esper-» + «anto». Ekzistantaj silabaj streketoj antaŭe en la sama vorto estas forigataj («es-pe-» + «ranto» = «esperanto»). Etikedoj, komentoj kaj HTML-kodoj estas ignoritaj, kaj Windows-linifinoj funkcias same. Ero estas raportata nur se plenumiĝas tri kondiĉoj. Unue, la tuta vorto (la du partoj kune) estas konata en la vortaro; nekonataj vortoj ne estas juĝataj. Due, la divido ne estas morfologia limo; akceptataj estas la limoj inter prefikso (bo, dis, ek, eks, ge, mal, mis, pra, re, sen, sub, super, trans) kaj radiko, inter radiko kaj sufikso aŭ participa formo (ekz. -ig-, -in-, -ant-, -int-), inter radiko kaj gramatika finaĵo, kaj inter la komponantoj de kunmetaĵo, kaj por ĉiu radiko la vortaro devas konfirmi la analizon. Trie, la divido ne estas silaba limo; la silabigo uzas la vokalojn kiel kernojn, aŭ, eŭ, aj, ej, oj, uj estas unu kerno, unusola konsonanto iras al la sekva silabo (pa-tro, ŝi-po), kaj en konsonanta grupo la plej longa ebla komenco el listo (bl, br, dr, fl, fr, gl, gr, kl, kr, pl, pr, tr, kv, gv, sc, sk, sl, sm, sn, sp, st, sv, ŝv, vr) iras al la sekva silabo (ins-tru-is-to, es-pe-ran-to). Tiel «pa-tro», «vir-inoj» (morfologia), «ĉef-strato» (kunmetaĵo) kaj «mal-lumo» estas akceptataj, dum «esper-anto» kaj «ŝip-o» estas raportataj. La «propono» en la raporto montras la plenan silabigon de la vorto; ĝi estas gvido, ne ordono, ĉar la morfologia divido povas esti pli bona ol la silaba.</p>
-<p>La analizo estas intence singarda: ĝi preferas silenti ol akuzi. Nekonataj vortoj, nomoj, kunmetaĵoj kun ordinara streketo («esperanto-vort-aro») kaj vortoj kun nekonataj radikoj ne estas raportataj. Nur linioj, kiuj finas per streketo, estas kontrolataj; vortoj rompitaj sen streketo ne estas trovataj. La kontrolo uzas la ĝeneralan vortaron kaj ne konsultas la propran vortaron (<code>propra.txt</code>) de la literumilo. La rezulto do bezonas homan juĝon. Por programistoj: testoj de la silabigo kaj de la analizo troviĝas en <code>tests/test_esperanto_hyphenation.py</code> kaj lanĉeblas per <code>python -m unittest discover -s tests</code>.</p>
 <h3 id="antaurigardo-en-la-retumilo-previews-py">Antaŭrigardo en la retumilo (previews.py)</h3>
 <p>Tiu ilo montras la artikolon kiel HTML-paĝon en la ĉefa retumilo de la sistemo, por vidi proksimume, kiel la tekstoj aspektos. Ĝi uzas la tutan dokumenton, eĉ se ĝi ne estas konservita, kaj ŝanĝas nek la dokumenton nek la dosieron sur la disko. La nuna teksto estas skribata en provizoran dosierujon de la sistemo (kun nomo komencanta per <code>monato_</code>) kiel <code>articolo.xml</code>; la modulo <code>htmlumilo.py</code> konvertas ĝin al <code>articolo.html</code>, kaj la programo malfermas tiun dosieron per la implicita retumilo. La provizoraj dosieroj ne estas forigataj de la programo; la sistemo purigas la provizoran dosierujon mem.</p>
 <p>Por sukcesa konverto la teksto devas esti bone formita XML: unu radika etikedo <code>&lt;art&gt;</code>, ĉiuj etikedoj fermitaj kaj ĝuste enigitaj unu en la alia, kaj la signoj &amp; kaj &lt; skribitaj kiel <code>&amp;amp;</code> kaj <code>&amp;lt;</code>. Alie la panelo montras mesaĝon kiel «❌ Eraro dum analizo de XML: no element found: line 11, column 0» (la teksto post la dupunkto estas la teknika mesaĝo de la XML-legilo, angle; la linio rilatas al la teksto en la redaktilo). Se la konverto trovis problemojn, sed la paĝo tamen estis kreita, la panelo montras «Antaŭvido malfermita, kun avertoj»; se la paĝo ne povis esti kreita, ĝi montras «Antaŭvido malsukcesis» kaj la kialon.</p>

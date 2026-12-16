@@ -25,7 +25,7 @@ KROMPROGRAMOJ
     Teksto → XML-dokumento · Teksto → intervjuo · Teksto → Ŝlosilvortoj
     cx → ĉ · ĉ → cx · HTML-kodoj → UTF-8
   Kontroliloj
-    Etikedoj kaj komentoj · Mankantaj komoj · Misdividoj
+    Etikedoj kaj komentoj · Mankantaj komoj
     Antaŭrigardo en la retumilo
   Literumilo
     Kontroli ekde la kursoro (F7) · Listo de nekonataj vortoj · Aldoni vorton

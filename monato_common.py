@@ -64,9 +64,14 @@ def validate_tags(text):
         if name not in KNOWN_TAGS and not closing:
             errors.append((line, f"Etikedo ne antaŭvidita de la konvencioj: <{name}>"))
 
-        if name in SELF_CLOSING or selfslash:
+        if name in SELF_CLOSING:
             if closing:
                 errors.append((line, f"Senbezona fermo </{name}> (malplena etikedo)"))
+            elif not selfslash:
+                errors.append((line, f"Malplena etikedo devas esti memfermanta: <{name}/>"))
+            continue
+
+        if selfslash:
             continue
 
         if not closing:
