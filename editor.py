@@ -56,6 +56,42 @@ TAG_MENU = [
     ("Malgrandaj majuskloj  <mm>", "mm", "Ctrl+Shift+M", "<Control-M>"),
 ]
 
+SELF_CLOSING_TAG_MENU = [
+    ("Haltostreko  <hs/>", "hs", None, None),
+    ("Novlinio  <nl/>", "nl", None, None),
+    ("Substreko  <ss/>", "ss", None, None),
+]
+
+TAG_TEMPLATE_MENU = [
+    ("Tabelo", "tabelo"),
+    ("Intervjuo", "intervjuo"),
+    ("Referenco al artikolo", "artikola_referenco"),
+]
+
+TAG_TEMPLATES = {
+    "tabelo": (
+        "<tab>\n"
+        "<lin>\n"
+        "<td> jen la teksto de la unua tabeldatumo de la unua linio </td>\n"
+        "<td> jen la teksto de la dua tabeldatumo de la unua linio </td>\n"
+        "<td> jen la teksto de la tria tabeldatumo de la unua linio </td>\n"
+        "</lin>\n"
+        "<lin>\n"
+        "<td> jen la teksto de la unua tabeldatumo de la dua linio </td>\n"
+        "<td> jen la teksto de la dua tabeldatumo de la dua linio </td>\n"
+        "<td> jen la teksto de la tria tabeldatumo de la dua linio </td>\n"
+        "</lin>\n"
+        "</tab>"
+    ),
+    "intervjuo": (
+        "<p><r><mm>Monato</mm>: Demando.</r></p>\n"
+        "<p><mm>Intervjuito</mm>: Respondo.</p>"
+    ),
+    "artikola_referenco": (
+        "<mm>Monato</mm> 2017/02, p. 13<lig>2017/011111.php</lig>"
+    ),
+}
+
 
 # =====================================================================
 # Klavkombinoj (tasti rapidi): conversione, salvataggio
@@ -1018,6 +1054,14 @@ class App:
         m = tk.Menu(self.menubar, tearoff=0)
         for _label, tag, _acc, _seq in TAG_MENU:
             self._add_cmd(m, "etikedo." + tag)
+        sm = tk.Menu(m, tearoff=0)
+        for _label, tag, _acc, _seq in SELF_CLOSING_TAG_MENU:
+            self._add_cmd(sm, "etikedo." + tag)
+        m.add_cascade(label=tr("Mem-fermantaj"), menu=sm)
+        tm = tk.Menu(m, tearoff=0)
+        for _label, key in TAG_TEMPLATE_MENU:
+            self._add_cmd(tm, "etikedo.template." + key)
+        m.add_cascade(label=tr("Ŝablonoj"), menu=tm)
         self.menubar.add_cascade(label=tr("Etikedoj"), menu=m)
 
         m = tk.Menu(self.menubar, tearoff=0)
@@ -1241,8 +1285,11 @@ class App:
         r("redakti.sekva", "Redakti", "Serĉi sekvan", lambda: self.find_next(False), None)
         r("redakti.antaua", "Redakti", "Serĉi antaŭan", lambda: self.find_next(True), None)
         r("redakti.iri", "Redakti", "Iri al linio…", self.goto_dialog, "<Control-g>")
-        for label, tag, _acc, seq in TAG_MENU:
+        for label, tag, _acc, seq in TAG_MENU + SELF_CLOSING_TAG_MENU:
             r("etikedo." + tag, "Etikedoj", label, lambda tg=tag: self.wrap_tag(tg), seq)
+        for label, key in TAG_TEMPLATE_MENU:
+            r("etikedo.template." + key, "Etikedoj", label,
+              lambda k=key: self.insert_template(TAG_TEMPLATES[k]), None)
         r("opcioj.klavoj", "Opcioj", "Klavkombinoj…", self.shortcuts_dialog, None)
         r("vido.skalo_pli", "Vido", "Pligrandigi la skalon", lambda: self.scale_step(1), "<Control-plus>")
         r("vido.skalo_malpli", "Vido", "Malpligrandigi la skalon", lambda: self.scale_step(-1), "<Control-minus>")
@@ -1662,6 +1709,12 @@ class App:
 
     def wrap_tag(self, tag):
         t = self.text
+        if tag in mc.SELF_CLOSING:
+            token = f"<{tag}/>"
+            t.insert("insert", token)
+            t.mark_set("insert", f"insert+{len(token)}c")
+            t.focus_set()
+            return
         if tag == "!--":
             op, cl = "<!-- ", " -->"
         else:
@@ -1673,6 +1726,21 @@ class App:
             t.insert("insert", op + cl)
             t.mark_set("insert", f"insert-{len(cl)}c")
         t.focus_set()
+
+    def insert_template(self, template):
+        t = self.text
+        start = t.index("sel.first") if t.tag_ranges("sel") else t.index("insert")
+
+        def op():
+            if t.tag_ranges("sel"):
+                t.delete("sel.first", "sel.last")
+            t.insert(start, template)
+
+        self._undo_group(op)
+        t.tag_remove("sel", "1.0", "end")
+        t.mark_set("insert", f"{start}+{len(template)}c")
+        t.focus_set()
+        self._schedule_highlight()
 
     def select_all(self):
         self.text.tag_add("sel", "1.0", "end-1c")
