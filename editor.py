@@ -51,9 +51,6 @@ TAG_MENU = [
     ("Intertitolo  <it>", "it", None, None),
     ("Malaltigo  <sub>", "sub", None, None),
     ("Altigo  <sup>", "sup", None, None),
-    ("Retadreso  <ret>", "ret", None, None),
-    ("Aŭtoro  <aut>", "aut", None, None),
-    ("Malgrandaj majuskloj  <mm>", "mm", "Ctrl+Shift+M", "<Control-M>"),
 ]
 
 SELF_CLOSING_TAG_MENU = [
@@ -1057,11 +1054,14 @@ class App:
         sm = tk.Menu(m, tearoff=0)
         for _label, tag, _acc, _seq in SELF_CLOSING_TAG_MENU:
             self._add_cmd(sm, "etikedo." + tag)
+        #da modificare: mettere variante al posto di nome sottomenu
         m.add_cascade(label=tr("Mem-fermantaj"), menu=sm)
         tm = tk.Menu(m, tearoff=0)
         for _label, key in TAG_TEMPLATE_MENU:
             self._add_cmd(tm, "etikedo.template." + key)
+        #da modificare: mettere variante al posto di nome sottomenu
         m.add_cascade(label=tr("Ŝablonoj"), menu=tm)
+        #da modificare: mettere variante al posto di nome sottomenu
         self.menubar.add_cascade(label=tr("Etikedoj"), menu=m)
 
         m = tk.Menu(self.menubar, tearoff=0)
