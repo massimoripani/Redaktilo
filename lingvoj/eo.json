@@ -157,6 +157,19 @@
   "Konvertiloj": "Konvertiloj",
   "Kontroliloj": "Kontroliloj",
   "Literumilo": "Literumilo",
+  "Gvidilo de Redaktilo…": "Gvidilo de Redaktilo…",
+  "La gvidilo ne troviĝas:\n{path}": "La gvidilo ne troviĝas:\n{path}",
+  "Antaŭrigardo en la retumilo": "Antaŭrigardo en la retumilo",
+  "Etikedoj kaj komentoj": "Etikedoj kaj komentoj",
+  "HTML-kodoj → UTF8": "HTML-kodoj → UTF8",
+  "Kvanto de tajperoj (ekde <tt>)": "Kvanto de tajperoj (ekde <tt>)",
+  "Majuskloj": "Majuskloj",
+  "Mankantaj komoj": "Mankantaj komoj",
+  "Rekonstruilo de alineoj (rompita teksto)": "Rekonstruilo de alineoj (rompita teksto)",
+  "Teksto → XML-dokumento": "Teksto → XML-dokumento",
+  "Teksto → intervjuo": "Teksto → intervjuo",
+  "Teksto → Ŝlosilvortoj": "Teksto → Ŝlosilvortoj",
+  "Ekzemplo": "Ekzemplo",
   "Aliaj iloj": "Aliaj iloj"
  }
 }

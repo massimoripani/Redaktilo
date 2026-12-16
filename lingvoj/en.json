@@ -157,6 +157,19 @@
   "Konvertiloj": "Converters",
   "Kontroliloj": "Checkers",
   "Literumilo": "Spell checker",
+  "Gvidilo de Redaktilo…": "Redaktilo guide…",
+  "La gvidilo ne troviĝas:\n{path}": "The guide was not found:\n{path}",
+  "Antaŭrigardo en la retumilo": "Preview in browser",
+  "Etikedoj kaj komentoj": "Tags and comments",
+  "HTML-kodoj → UTF8": "HTML codes → UTF-8",
+  "Kvanto de tajperoj (ekde <tt>)": "Character count (from <tt>)",
+  "Majuskloj": "Uppercase",
+  "Mankantaj komoj": "Missing commas",
+  "Rekonstruilo de alineoj (rompita teksto)": "Paragraph reconstruction (broken text)",
+  "Teksto → XML-dokumento": "Text → XML document",
+  "Teksto → intervjuo": "Text → interview",
+  "Teksto → Ŝlosilvortoj": "Text → Keywords",
+  "Ekzemplo": "Example",
   "Aliaj iloj": "Other tools"
  }
 }

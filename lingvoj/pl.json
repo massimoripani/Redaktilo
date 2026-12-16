@@ -157,6 +157,19 @@
   "Konvertiloj": "Konwertery",
   "Kontroliloj": "Narzędzia sprawdzające",
   "Literumilo": "Sprawdzanie pisowni",
+  "Gvidilo de Redaktilo…": "Podręcznik Redaktilo…",
+  "La gvidilo ne troviĝas:\n{path}": "Nie znaleziono podręcznika:\n{path}",
+  "Antaŭrigardo en la retumilo": "Podgląd w przeglądarce",
+  "Etikedoj kaj komentoj": "Znaczniki i komentarze",
+  "HTML-kodoj → UTF8": "Kody HTML → UTF-8",
+  "Kvanto de tajperoj (ekde <tt>)": "Liczba znaków (od <tt>)",
+  "Majuskloj": "Wielkie litery",
+  "Mankantaj komoj": "Brakujące przecinki",
+  "Rekonstruilo de alineoj (rompita teksto)": "Odtworzenie akapitów (przerwany tekst)",
+  "Teksto → XML-dokumento": "Tekst → dokument XML",
+  "Teksto → intervjuo": "Tekst → wywiad",
+  "Teksto → Ŝlosilvortoj": "Tekst → słowa kluczowe",
+  "Ekzemplo": "Przykład",
   "Aliaj iloj": "Inne narzędzia"
  }
 }
