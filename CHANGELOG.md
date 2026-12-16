@@ -2,7 +2,15 @@
 
 The most relevant changes in Redaktilo, in reverse chronological order.
 
-## Unreleased
+## 2.37.0 - 2026-12-16
+
+### Added
+- Self-closing `<hs/>`, `<nl/>` and `<ss/>` tags in the editor and tag validator.
+- HTML preview support for self-closing tags.
+- Editor templates for tables, interviews and article references.
+
+### Development
+- Excluded test files from the Bandit security scan.
 
 ## 2.35 - 2026-11-16
 
