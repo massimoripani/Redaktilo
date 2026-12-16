@@ -38,7 +38,7 @@ jobs:
 
       - name: Bandit - Python vulnerability scan
         run: |
-          bandit -r . -x .venv,venv,tests \
+          bandit -r . -x .venv,venv,./tests \
             -ll -ii
 
       - name: Semgrep - Static security analysis
