@@ -157,6 +157,19 @@
     "Konvertiloj": "Конвертеры",
     "Kontroliloj": "Проверки",
     "Literumilo": "Проверка орфографии",
+    "Gvidilo de Redaktilo…": "Руководство Redaktilo…",
+    "La gvidilo ne troviĝas:\n{path}": "Руководство не найдено:\n{path}",
+    "Antaŭrigardo en la retumilo": "Предпросмотр в браузере",
+    "Etikedoj kaj komentoj": "Теги и комментарии",
+    "HTML-kodoj → UTF8": "HTML-коды → UTF-8",
+    "Kvanto de tajperoj (ekde <tt>)": "Количество символов (начиная с <tt>)",
+    "Majuskloj": "Заглавные буквы",
+    "Mankantaj komoj": "Пропущенные запятые",
+    "Rekonstruilo de alineoj (rompita teksto)": "Восстановление абзацев (разорванный текст)",
+    "Teksto → XML-dokumento": "Текст → XML-документ",
+    "Teksto → intervjuo": "Текст → интервью",
+    "Teksto → Ŝlosilvortoj": "Текст → ключевые слова",
+    "Ekzemplo": "Пример",
     "Aliaj iloj": "Другие инструменты"
   }
 }
